@@ -1,6 +1,6 @@
 # Oh, This AI
 
-[![Oh, This AI](preview.png)](https://ohthisai.vinrsr.com/)
+[![The Oh, This AI front page in English](screenshot.png)](https://ohthisai.vinrsr.com/)
 
 **You send a message to AI. What happens?** A small journey through simple pictures, for people who use AI every day but have never looked behind the chat box. You only press Next.
 
