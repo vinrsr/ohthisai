@@ -1,35 +1,28 @@
 # Oh, This AI
 
-A click-through explainer of how AI works, in Indonesian and English. Seven topics, a short quiz, no login, no AI calls.
+[![Oh, This AI](preview.png)](https://ohthisai.vinrsr.com/)
 
-It is a plain static site. There is no build step and no dependency to install.
+**You send a message to AI. What happens?** A small journey through simple pictures, for people who use AI every day but have never looked behind the chat box. You only press Next.
 
-| File | What it is |
-|---|---|
-| `index.html` | The whole site: text, styles, drawings, quiz |
-| `rubik.woff2` | The font (Rubik, SIL Open Font License 1.1) |
-| `preview.png` | Picture shown when the link is shared |
-| `icon.svg`, `icon-32.png`, `apple-touch-icon.png` | Tab and home screen icons |
+**Live: [ohthisai.vinrsr.com](https://ohthisai.vinrsr.com/)** (Indonesian and English)
 
-## Put it online
+**Why the name?** Say it fast: *oh-this-ai*... **odyssey**. And honestly, it just sounds cool.
 
-Goal: `https://ohthisai.vinrsr.com`
+## What's inside
 
-1. Create a new repo named `ohthisai` and commit these files at its root.
-2. Deploy it as a static site on the same host as vinrsr.com. No framework, no build command, output folder is the repo root.
-3. Add the custom domain `ohthisai.vinrsr.com` and the DNS record the host asks for. Do not change the records of `vinrsr.com` or `www`.
-4. Check that these open on the live address: `/`, `/preview.png`, `/icon.svg`, `/rubik.woff2`.
+Seven topics in order: **AI, LLM, Tokens, Context, Thinking, Tools, Cloud**. Each one ends with two quiz questions, and your score waits at the end.
 
-If the address is ever different, change it in the `canonical`, `og:url` and `og:image` tags at the top of `index.html`.
+- One idea per screen: a picture and a few short sentences
+- Everyday examples, like traffic jams and fried rice, not code
+- Honest about when AI is wrong
+- Made for phones first
 
-## Visitor counter (optional)
+## How it's built
 
-Make a free site at goatcounter.com, then set its code in `index.html`:
+Plain HTML, CSS and JavaScript in one file. No framework, no build step, no AI calls. Almost every picture is made from the same 720 dots, moving from one shape to the next.
 
-    const COUNTER="your-code"
+To edit the text, open `index.html` and look for `TX.en` and `TX.id`. Each step needs its text in `cap`, its picture in `SC` and its length in `ED`, all in the same position.
 
-It counts: `start`, `read-<topic>`, `result`, `finish`, `share`. Quiz answers and scores are never sent. While it is empty, nothing is sent.
+---
 
-## Change text
-
-All text is in `TX.en` and `TX.id` in `index.html`. Steps are in `cap`, in the order they are shown. `*word*` makes a word blue. Every step in `cap` needs a picture at the same place in `SC` and a duration in `ED`, so do not add or remove one without the others.
+Made by [vinrsr](https://www.vinrsr.com). Font: [Rubik](https://github.com/googlefonts/rubik) (OFL 1.1).
