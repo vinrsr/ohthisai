@@ -423,9 +423,9 @@ SC.ai[2].live=true; // the car keeps creeping after its dots have settled
 const last=()=>T.cap[st].length-1,swi=()=>st=="ai"&&i>1&&i<6;
 // q: null = a normal step, 0 or 1 = a question, "r" = the result.
 // run: only questions, no steps, e.g. {t:["ai"],n:0}. ret: reading a topic again, so its quiz leads back to the result.
-// Visitor counter (goatcounter.com). Put the site code here to switch it on, e.g. "ohthisai". Empty = off, nothing is sent.
+// Visitor counter (goatcounter.com). This is the site code. Empty = off, nothing is sent.
 // It counts: start, read-<topic>, result, finish, share. Quiz answers and scores are never sent.
-const COUNTER="",told=new Set(),wait=[];
+const COUNTER="ohthisai",told=new Set(),wait=[];
 const send=e=>window.goatcounter.count({path:e,title:e,event:true}),tally=e=>{if(!COUNTER||told.has(e))return;told.add(e);window.goatcounter?.count?send(e):wait.push(e)};
 if(COUNTER){const e=document.createElement("script");e.async=true;e.dataset.goatcounter=`https://${COUNTER}.goatcounter.com/count`;e.src="https://gc.zgo.at/count.js";e.onload=()=>wait.splice(0).forEach(send);document.head.append(e)}
 async function share(){tally("share");const url=location.href.split("#")[0],b=$("share").querySelector("span"),say=v=>{b.textContent=v;setTimeout(()=>{if(b.isConnected)b.textContent=T.z.sh},2500)};
