@@ -450,8 +450,8 @@ function fitq(){const e=$("quiz"),a=$("app").getBoundingClientRect(),y=$("mid").
 $("quiz").onclick=e=>{const b=e.target.closest("[data-a]"),c=e.target.closest("[data-r]");if(b&&pick==null){pick=+b.dataset.a;(ANS[st]??=[null,null])[q]=pick;keep();quiz();stale();if(RM)frame(true)}else if(c)goRun([c.dataset.r],0);else if(e.target.closest("#share"))share();else if(e.target.id=="rest")goRun(ST.filter(left),0);else if(e.target.id=="ag"){ANS={};keep();goRun(ST,0)}};
 $("note").onclick=e=>{if(e.target.closest("button")){const k=st;go(k);ret=k}};
 // DT: how long the last frame took, measured in 60ths of a second. QL: drawing sharpness, lowered by itself on slow phones.
-// ly: the page changed, measure it again. mv: how far the dots moved in the last frame. calm: frames in a row without movement.
-let DT=1,QL=2,was=0,sum=0,gap=0,cnt=0,ly=true,mv=1,calm=0;const stale=()=>{ly=true;calm=0};
+// ly: the page changed, measure it again. lk: also measure about twice a second, in case a phone moves things without telling. mv: how far the dots moved in the last frame. calm: frames in a row without movement.
+let DT=1,QL=2,was=0,sum=0,gap=0,cnt=0,ly=true,mv=1,calm=0,lk=0;const stale=()=>{ly=true;calm=0};
 const pace=e=>DT>.97&&DT<1.03?Math.min(.999,e):1-Math.pow(1-Math.min(.999,e),DT);
 function size(){if(!ly)return;ly=false;AM=PM=null;const a=$("app").getBoundingClientRect(),b=$("stage").getBoundingClientRect(),d=Math.min(QL,devicePixelRatio||1);if(W!=a.width||H!=a.height||cv.width!=Math.round(a.width*d)){W=a.width;H=a.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d)}g.setTransform(d,0,0,d,0,0);
 const s=Math.min(b.width/2.12,b.height/1.72);S=s;SW=Math.max(2.02,b.width/s-.2);CX=b.left-a.left+b.width/2;CY=b.top-a.top+b.height/2}
@@ -469,7 +469,7 @@ for(const v of DB.values()){if(!v.length)continue;g.fillStyle=css(v[0].c,Math.ro
 if(s.f&&s.f!=web){g.globalAlpha=fa;s.f(t,m);g.globalAlpha=1}}
 // Nothing moves any more: keep the picture that is already there. It wakes up for the replay, the mouse or a new step.
 function still(){if(ly||calm<6)return false;const s=cur();if(s==asking)return true;if(!s.e||s.live)return false;const t=(performance.now()-t0)/1e3%(s.e+3);return t>s.e+1.2&&t<s.e+2.55}
-function loop(n){requestAnimationFrame(loop);const ms=n-was;if(ms<10)return;was=n;if(document.hidden||$("list").open||still())return;
+function loop(n){requestAnimationFrame(loop);const ms=n-was;if(ms<10)return;was=n;if(++lk%30==0)ly=true;if(document.hidden||$("list").open||still())return;
 DT=Math.min(4,ms/16.667);const a=performance.now();frame();
 if(ms<200){sum+=performance.now()-a;gap+=ms;if(++cnt==45){if((sum/45>9||gap/45>24)&&QL>1.5){QL-=.5;ly=true}sum=gap=cnt=0}}}
 
@@ -498,7 +498,7 @@ if(st){const c=T.cap[st];put($("cap"),c[i]);$("back").textContent=T.back;$("next
 if(run)$("note").innerHTML=`<button>${T.z.read}</button>`;else $("note").textContent=q=="r"?T.z.saved:q=="end"?"":q!=null?T.z.skip:st=="tokens"&&i<5?T.nTok:st=="tokens"&&(i==5||i==7)||st=="thinking"&&i==3?T.nUse:st=="llm"&&i==3?T.nWeb:st=="llm"&&(i==4||i==5)?T.nPct:st=="ai"&&(i==2||i==3)?T.nTime:""}
 const w=!!st&&swi();$("sw").hidden=!w;if(w){$("sw").className=i%2?"on":"";all("[data-v]").forEach(b=>{b.textContent=b.dataset.v==1?T.on:T.off;b.setAttribute("aria-pressed",b.dataset.v==i%2)})}
 steady();$("app").classList.toggle("room",st=="ai"&&tight);quiz(true);cv.setAttribute("aria-label",q!=null?T.z.q:st?T.cap[st][i].replace(/\*/g,"").replace("|"," "):T.h);if(st){tally("start");if(q=="r")tally("result");else if(q=="end")tally("finish");else if(q==null&&i==last())tally("read-"+st)}t0=performance.now();stale();if(RM)frame(true)}
-const go=(s,k=0,n=null,u=null)=>{run=u;if(s!=ret)ret=null;const re=s=="result"||s=="finish";st=re?"cloud":s;i=re?TX[L].cap.cloud.length-1:k;q=s=="finish"?"end":re?"r":n;const h=s?"#"+s:"";if(location.hash!=h)location.hash=h||"home";draw();scrollTo(0,0)};
+const go=(s,k=0,n=null,u=null)=>{run=u;if(s!=ret)ret=null;const re=s=="result"||s=="finish";st=re?"cloud":s;i=re?TX[L].cap.cloud.length-1:k;q=s=="finish"?"end":re?"r":n;const h=s?"#"+s:"";if(location.hash!=h)location.hash=h||"top";draw();scrollTo(0,0)};
 const next=()=>{const a=ST.indexOf(st);if(q=="r")go("finish");else if(q=="end")go(null);else if(run)goRun(run.t,run.n+1);else if(q===1&&ret==st)go("result");else if(q===0||q==null&&i==last()-1){q=q===0?1:0;draw()}else if(i<last()){q=null;i++;draw()}else go(ST[a+1]||"result")},back=()=>{const a=ST.indexOf(st);if(q=="end")go("result");else if(q=="r")go("cloud",last());else if(run)goRun(run.t,run.n-1);else if(q!=null){q=q?0:null;draw()}else if(i==last()){i--;q=1;draw()}else if(i){i--;draw()}else a?go(ST[a-1],TX[L].cap[ST[a-1]].length-1):go(null)};
 $("seek").onpointerdown=()=>held=true;$("seek").oninput=e=>{const n=Math.round(e.target.value*(stops()-1));e.target.value=sv;if(toStop(n)&&held)navigator.vibrate?.(8);glide()};
 const drop=()=>{if(held){held=false;want=pos();glide()}};for(const q of["pointerup","pointercancel","touchend","blur"])addEventListener(q,drop);
@@ -516,7 +516,8 @@ let sx=0,sy=0,sk=true;
 $("app").addEventListener("touchstart",e=>{const q=e.touches[0];sx=q.clientX;sy=q.clientY;sk=e.touches.length>1||e.target.id=="seek"||sx<22||sx>innerWidth-22},{passive:true});
 $("app").addEventListener("touchend",e=>{if(sk)return;const q=e.changedTouches[0],dx=q.clientX-sx,dy=q.clientY-sy;if(Math.abs(dx)<48||Math.abs(dx)<Math.abs(dy)*1.6)return;if(dx<0)st?next():go("ai");else if(st)back()},{passive:true});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,i}));
-const boot=d=>{draw();if(d&&d.st===st&&st){i=Math.min(last(),Math.max(0,d.i|0));draw()}document.fonts?.ready.then(()=>{kept="";MW.clear();draw()});(window.requestIdleCallback||setTimeout)(()=>{SC.ai[1].d(0,1);SC.cloud[2].d(0,0)});if(!RM)requestAnimationFrame(loop)};
+// A refresh always starts at the top. #home is an old address that made the browser scroll to the section with that name.
+const boot=d=>{try{history.scrollRestoration="manual";if(location.hash=="#home")history.replaceState(null,"",location.pathname+location.search)}catch(e){}scrollTo(0,0);addEventListener("load",()=>requestAnimationFrame(()=>scrollTo(0,0)));draw();if(d&&d.st===st&&st){i=Math.min(last(),Math.max(0,d.i|0));draw()}document.fonts?.ready.then(()=>{kept="";MW.clear();draw()});(window.requestIdleCallback||setTimeout)(()=>{SC.ai[1].d(0,1);SC.cloud[2].d(0,0)});if(!RM)requestAnimationFrame(loop)};
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>
